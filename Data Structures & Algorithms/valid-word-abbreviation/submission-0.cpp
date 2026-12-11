@@ -1,0 +1,32 @@
+class Solution {
+public:
+    bool validWordAbbreviation(string word, string abbr) {
+        int i=0;
+        int j=0;
+        while(i<word.size()&&j<abbr.size()){
+            char w_c=word[i];
+            char a_c=abbr[j];
+            if(isdigit(a_c)){
+                if(a_c=='0'){
+                    return false;
+                }
+                int curr=0;
+                while(j<abbr.size() && isdigit( abbr[j])){
+                    curr=curr*10+(abbr[j]-'0');
+                    j++;
+                }
+                i=i+curr;
+
+            }
+            else{
+                if(w_c != a_c){
+                    return false;
+                }
+                i++;
+                j++;
+
+            }
+        }
+        return i==word.size()&& j==abbr.size();
+    }
+};
